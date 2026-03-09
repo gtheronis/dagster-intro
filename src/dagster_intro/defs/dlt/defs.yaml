@@ -1,0 +1,7 @@
+type: dagster_dlt.DltLoadCollectionComponent
+attributes:
+  loads:
+    - source: .loads.github_issues_source
+      pipeline: .loads.github_issues_pipeline
+      translation:
+        group_name: github

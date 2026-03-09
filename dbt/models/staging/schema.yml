@@ -1,0 +1,27 @@
+version: 2
+
+models:
+  - name: stg_github__issues
+    description: Cleaned GitHub issues and pull requests from the dlt ingestion.
+    columns:
+      - name: id
+        description: GitHub's internal issue ID.
+        data_tests:
+          - unique
+          - not_null
+      - name: number
+        description: Issue number within the repository.
+      - name: state
+        description: open or closed.
+      - name: is_pull_request
+        description: True if this row is a pull request rather than a plain issue.
+      - name: author_login
+        description: GitHub username of the issue author.
+      - name: title
+        description: Title of the issue or pull request.
+      - name: created_at
+        description: Timestamp when the issue was opened.
+      - name: closed_at
+        description: Timestamp when the issue was closed, null if still open.
+      - name: pr_merged_at
+        description: Timestamp when the pull request was merged, null for plain issues or unmerged PRs.

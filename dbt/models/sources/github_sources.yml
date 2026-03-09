@@ -1,0 +1,13 @@
+version: 2
+
+sources:
+  - name: raw_github
+    schema: raw_github
+    description: Raw GitHub data loaded by dlt from the GitHub REST API.
+    tables:
+      - name: issues
+        description: Raw issues and pull requests ingested from the GitHub Issues API endpoint.
+      - name: issues__labels
+        description: Labels attached to each issue — exploded from the nested labels array by dlt.
+      - name: issues__assignees
+        description: Assignees for each issue — exploded from the nested assignees array by dlt.

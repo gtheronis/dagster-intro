@@ -1,0 +1,25 @@
+version: 2
+
+models:
+  - name: github_issue_stats
+    description: Monthly summary of issues and pull requests — counts, close rate, PR merge rate.
+    meta:
+      tags:
+        - Freshness.Daily
+    columns:
+      - name: month
+        description: First day of the month (truncated timestamp).
+        data_tests:
+          - not_null
+      - name: total_issues
+        description: Total plain issues created in this month.
+      - name: open_issues
+        description: Number of issues still open at the end of the month.
+      - name: closed_issues
+        description: Number of issues closed during the month.
+      - name: total_prs
+        description: Total pull requests created in this month.
+      - name: merged_prs
+        description: Number of pull requests merged during the month.
+      - name: issue_close_rate_pct
+        description: Percentage of issues that are closed.
